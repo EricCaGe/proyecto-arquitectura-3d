@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080C12">
+  <meta name="description" content="Arquitectura: herramienta profesional para modelado paramétrico y construcción en 3D.">
+  <title>Arquitectura · Diseña arquitectura en 3D, sin fricción</title>
+
+  <!-- Tipografía: Inter (pesos 300 para H1, 400 texto, 500 microcopy) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Iconos: Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <link rel="stylesheet" href="./styles/index.css">
+</head>
+
+<!--
+  ESTADO DE SESIÓN (solo diseño, sin lógica todavía):
+  - class="sesion-cerrada"  → muestra "Iniciar sesión" y "Crear cuenta"
+  - class="sesion-iniciada" → muestra avatar + menú desplegable
+  Cuando exista el backend, index.php podrá imprimir la clase según $_SESSION.
+-->
+<body class="sesion-cerrada">
+
+  <div class="sitio">
+
+    <!-- ============ HEADER ============ -->
+    <header class="cabecera">
+      <a class="marca" href="index.html" aria-label="Arquitectura, ir al inicio">
+        <!-- Logo: cubo 3D simple (usa currentColor = color de acento) -->
+        <svg class="marca__logo" viewBox="0 0 32 32" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true">
+          <path d="M16 3 28 9.5v13L16 29 4 22.5v-13z"/>
+          <path d="M4 9.5 16 16l12-6.5M16 16v13"/>
+        </svg>
+        <span class="marca__nombre">Arquitectura</span>
+      </a>
+
+      <nav class="nav" aria-label="Principal">
+        <a class="nav__enlace" href="#proyectos">Mis Proyectos</a>
+        <a class="nav__enlace" href="#premium">Premium</a>
+      </nav>
+
+      <!-- Estado SIN sesión -->
+      <div class="acciones acciones--invitado">
+        <a class="nav__enlace nav__enlace--acento" href="#login">Iniciar sesión</a>
+        <a class="btn btn--contorno btn--sm" href="#registro">Crear cuenta</a>
+      </div>
+
+      <!-- Estado CON sesión -->
+      <div class="acciones acciones--usuario">
+        <div class="usuario">
+          <button class="usuario__avatar" type="button" aria-haspopup="true" aria-label="Menú de usuario">
+            <!-- Para foto real: <img src="img/avatar.jpg" alt=""> -->
+            <i class="fa-solid fa-user" aria-hidden="true"></i>
+          </button>
+          <ul class="usuario__menu" role="menu">
+            <li role="none"><a role="menuitem" href="#perfil"><i class="fa-regular fa-user" aria-hidden="true"></i> Perfil</a></li>
+            <li role="none"><a role="menuitem" href="#configuracion"><i class="fa-solid fa-gear" aria-hidden="true"></i> Configuración</a></li>
+            <li role="none" class="usuario__separador"><a role="menuitem" href="#salir"><i class="fa-solid fa-arrow-right-from-bracket" aria-hidden="true"></i> Cerrar sesión</a></li>
+          </ul>
+        </div>
+      </div>
+    </header>
+
+    <!-- ============ CONTENIDO ============ -->
+    <main>
+      <section class="hero" aria-labelledby="hero-titulo">
+        <div class="hero__contenido">
+          <h1 id="hero-titulo" class="hero__titulo">Diseña arquitectura en 3D, sin fricción.</h1>
+          <p class="hero__subtitulo">Herramienta profesional para modelado paramétrico y construcción.</p>
+          <div class="hero__acciones">
+            <a class="btn btn--primario" href="#registro">Crear proyecto gratis</a>
+            <a class="btn btn--fantasma" href="#demo">Ver demo</a>
+          </div>
+        </div>
+
+        <!-- Tarjeta flotante OPCIONAL: preview del editor 3D (elimina este bloque para quitarla) -->
+        <a class="editor" href="#demo" aria-label="Abrir la demo del editor 3D">
+          <div class="editor__barra">
+            <span class="editor__puntos" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="editor__titulo">Casa Lago · Editor 3D</span>
+          </div>
+          <div class="editor__cuerpo">
+            <div class="editor__herramientas" aria-hidden="true">
+              <i class="fa-solid fa-arrow-pointer"></i>
+              <i class="fa-solid fa-cube"></i>
+              <i class="fa-solid fa-ruler-combined"></i>
+              <i class="fa-solid fa-layer-group"></i>
+              <i class="fa-solid fa-sun"></i>
+            </div>
+            <div class="editor__vista" aria-hidden="true"></div>
+            <div class="editor__panel" aria-hidden="true">
+              <span style="--c:#E8E2D6"></span><span style="--c:#9AA5B1"></span><span style="--c:#4A5568"></span>
+              <span style="--c:#C9A27A"></span><span style="--c:#7A5C43"></span><span style="--c:#2B3340"></span>
+              <span style="--c:#4AFDC6"></span><span style="--c:#5CE1E6"></span><span style="--c:#F2A65A"></span>
+              <span style="--c:#B8C4CE"></span><span style="--c:#6B7B6C"></span><span style="--c:#D9D4CA"></span>
+            </div>
+          </div>
+        </a>
+
+        <span class="hero__bajar" aria-hidden="true"><i class="fa-solid fa-chevron-down"></i></span>
+      </section>
+    </main>
+
+  </div>
+
+  <script src="js/main.js" defer></script>
+</body>
+</html>

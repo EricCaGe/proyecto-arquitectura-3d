@@ -1,0 +1,448 @@
+/* ==========================================================================
+   ARQUITECTURA · Landing (Index)
+   Modo oscuro · Inter · Rejilla de 8px
+   ========================================================================== */
+
+
+/* ==========================================================================
+   1. VARIABLES — AQUÍ ESTÁN TODOS LOS COLORES Y FUENTES
+   Cambia un valor y se actualiza en toda la página.
+   ========================================================================== */
+:root {
+
+  /* ---- COLORES ---- */
+  --color-fondo:            #080C12;  /* Fondo general de la página        */
+  --color-superficie:       #161A23;  /* Tarjetas, menús y fondos secundarios */
+  --color-borde:            #2D3748;  /* Bordes y divisores                */
+  --color-acento:           #4AFDC6;  /* Botones primarios, links, foco    */
+  --color-acento-alt:       #5CE1E6;  /* Cyan alternativo (hover/variantes) */
+  --color-calido:           #F2A65A;  /* Acento cálido (avisos, destacados) */
+  --color-texto:            #F4F4F5;  /* Texto principal                   */
+  --color-texto-sec:        #A1A1AA;  /* Texto secundario                  */
+  --color-texto-sobre-acento: #080C12; /* Texto sobre fondo cyan           */
+
+  /* Transparencias derivadas (cristal del header, ghost, velos) */
+  --cristal-fondo:          rgba(22, 26, 35, .55);
+  --cristal-borde:          rgba(244, 244, 245, .14);
+  --fantasma-borde:         rgba(244, 244, 245, .32);
+
+  /* ---- TIPOGRAFÍA ---- */
+  --fuente-base: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  --peso-h1:     300;   /* Light: titulares grandes y delgados */
+  --peso-normal: 400;
+  --peso-medio:  500;   /* Microcopy, labels, botones          */
+
+  --texto-h1:    clamp(2.5rem, 4.6vw, 4rem);  /* hasta 64px / 1.2 */
+  --texto-lg:    1.125rem;                    /* 18px / 1.6       */
+  --texto-base:  1rem;                        /* 16px / 1.6       */
+  --texto-micro: .75rem;                      /* 12px / 1.4       */
+
+  /* ---- FORMA ---- */
+  --radio-control: 6px;   /* Botones, inputs, controles pequeños */
+  --radio-tarjeta: 8px;   /* Tarjetas, menús, contenedores       */
+
+  /* ---- ESPACIADO (rejilla de 8px) ---- */
+  --e1: 8px;
+  --e2: 16px;
+  --e3: 24px;
+  --e4: 32px;
+  --e5: 40px;
+  --e6: 48px;
+
+  /* ---- IMAGEN DEL HERO ----
+     Sustituye por tu render real, p. ej.: url("../img/hero-casa.jpg") */
+  --hero-imagen: url("../img/hero-casa.svg");
+
+  --transicion: .2s ease;
+}
+
+
+/* ==========================================================================
+   2. BASE
+   ========================================================================== */
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--color-fondo);
+  color: var(--color-texto);
+  font-family: var(--fuente-base);
+  font-size: var(--texto-base);
+  font-weight: var(--peso-normal);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, p, ul { margin: 0; }
+ul { padding: 0; list-style: none; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; }
+img, svg { display: block; max-width: 100%; }
+
+/* Foco visible: anillo de 2px en el color de acento */
+:focus-visible {
+  outline: 2px solid var(--color-acento);
+  outline-offset: 2px;
+}
+
+
+/* ==========================================================================
+   3. ESTRUCTURA GENERAL
+   ========================================================================== */
+.sitio {
+  position: relative;
+  padding: var(--e2);
+}
+
+
+/* ==========================================================================
+   4. BOTONES
+   Radio 6px · hover: opacity .8 · active: scale .98 · focus: anillo 2px
+   ========================================================================== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--e1);
+  padding: var(--e2) var(--e3);
+  border: 1px solid transparent;
+  border-radius: var(--radio-control);
+  font-size: var(--texto-base);
+  font-weight: var(--peso-medio);
+  line-height: 1;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: opacity var(--transicion), transform var(--transicion);
+}
+.btn:hover  { opacity: .8; }
+.btn:active { transform: scale(.98); }
+
+.btn--sm { padding: var(--e1) var(--e2); font-size: .875rem; }
+
+/* Primario: fondo cyan, texto oscuro */
+.btn--primario {
+  background: var(--color-acento);
+  color: var(--color-texto-sobre-acento);
+}
+
+/* Fantasma: sin relleno, borde fino */
+.btn--fantasma {
+  background: rgba(8, 12, 18, .25);
+  border-color: var(--fantasma-borde);
+  color: var(--color-texto);
+}
+
+/* Contorno sutil (header: "Crear cuenta") */
+.btn--contorno {
+  background: transparent;
+  border-color: var(--color-acento);
+  color: var(--color-acento);
+}
+
+
+/* ==========================================================================
+   5. HEADER (cristal sutil sobre el hero)
+   ========================================================================== */
+.cabecera {
+  position: absolute;
+  top: var(--e4);
+  left: var(--e4);
+  right: var(--e4);
+  z-index: 10;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;   /* marca · nav centrada · acciones */
+  align-items: center;
+  gap: var(--e3);
+  padding: var(--e1) var(--e2);
+  background: var(--cristal-fondo);
+  border: 1px solid var(--cristal-borde);
+  border-radius: var(--radio-tarjeta);
+  -webkit-backdrop-filter: blur(16px) saturate(130%);
+  backdrop-filter: blur(16px) saturate(130%);
+}
+
+.marca {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--e1);
+  justify-self: start;
+  color: var(--color-acento);   /* el cubo hereda el acento */
+}
+.marca__nombre {
+  color: var(--color-texto);
+  font-size: var(--texto-lg);
+  font-weight: var(--peso-normal);
+  letter-spacing: -.01em;
+}
+
+.nav {
+  display: flex;
+  gap: var(--e4);
+}
+.nav__enlace {
+  color: var(--color-texto-sec);
+  font-size: .875rem;
+  font-weight: var(--peso-medio);
+  transition: color var(--transicion);
+}
+.nav__enlace:hover { color: var(--color-acento); }
+.nav__enlace--acento { color: var(--color-acento); }
+.nav__enlace--acento:hover { color: var(--color-acento-alt); }
+
+.acciones {
+  display: flex;
+  align-items: center;
+  justify-self: end;
+  gap: var(--e3);
+}
+
+/* Alternar estados de sesión (cambia la clase del <body>) */
+.sesion-cerrada  .acciones--usuario   { display: none; }
+.sesion-iniciada .acciones--invitado  { display: none; }
+
+
+/* ---- Usuario con sesión: avatar + menú desplegable ---- */
+.usuario { position: relative; }
+
+.usuario__avatar {
+  display: grid;
+  place-items: center;
+  width: var(--e5);
+  height: var(--e5);
+  padding: 0;
+  overflow: hidden;
+  background: var(--color-superficie);
+  border: 1px solid var(--color-acento);
+  border-radius: 50%;
+  color: var(--color-acento);
+  cursor: pointer;
+  transition: opacity var(--transicion);
+}
+.usuario__avatar:hover { opacity: .8; }
+.usuario__avatar img   { width: 100%; height: 100%; object-fit: cover; }
+
+.usuario__menu {
+  position: absolute;
+  top: calc(100% + var(--e1));
+  right: 0;
+  min-width: 208px;
+  padding: var(--e1);
+  background: var(--color-superficie);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-tarjeta);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, .45);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-4px);
+  transition: opacity var(--transicion), transform var(--transicion), visibility var(--transicion);
+}
+/* Abre con hover y con foco de teclado, sin JavaScript */
+.usuario:hover .usuario__menu,
+.usuario:focus-within .usuario__menu {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+.usuario__menu a {
+  display: flex;
+  align-items: center;
+  gap: var(--e2);
+  padding: var(--e1) var(--e2);
+  border-radius: var(--radio-control);
+  color: var(--color-texto);
+  font-size: .875rem;
+  transition: background var(--transicion), color var(--transicion);
+}
+.usuario__menu a i { width: 16px; color: var(--color-texto-sec); text-align: center; }
+.usuario__menu a:hover { background: rgba(74, 253, 198, .08); color: var(--color-acento); }
+.usuario__menu a:hover i { color: var(--color-acento); }
+.usuario__separador {
+  margin-top: var(--e1);
+  padding-top: var(--e1);
+  border-top: 1px solid var(--color-borde);
+}
+
+
+/* ==========================================================================
+   6. HERO
+   Imagen de fondo + velo oscuro a la izquierda para legibilidad del texto
+   ========================================================================== */
+.hero {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: clamp(640px, calc(100vh - 32px), 900px);
+  padding: 120px clamp(var(--e3), 6vw, 96px) var(--e6);
+  overflow: hidden;
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-tarjeta);
+  background:
+    linear-gradient(90deg, rgba(8, 12, 18, .88) 0%, rgba(8, 12, 18, .55) 42%, rgba(8, 12, 18, .08) 100%),
+    linear-gradient(0deg, rgba(8, 12, 18, .6) 0%, rgba(8, 12, 18, 0) 30%),
+    var(--hero-imagen) center / cover no-repeat,
+    var(--color-superficie);
+}
+
+.hero__contenido {
+  position: relative;
+  z-index: 1;
+  max-width: 640px;
+}
+
+.hero__titulo {
+  font-size: var(--texto-h1);
+  font-weight: var(--peso-h1);
+  line-height: 1.2;
+  letter-spacing: -.02em;
+  text-wrap: balance;
+}
+
+.hero__subtitulo {
+  max-width: 44ch;
+  margin-top: var(--e3);
+  color: var(--color-texto-sec);
+  font-size: var(--texto-lg);
+  line-height: 1.6;
+}
+
+.hero__acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--e2);
+  margin-top: var(--e5);
+}
+
+/* Indicador de scroll: único movimiento automático de la página */
+.hero__bajar {
+  position: absolute;
+  bottom: var(--e3);
+  left: 50%;
+  color: var(--color-texto-sec);
+  animation: rebote 2.4s ease-in-out infinite;
+}
+@keyframes rebote {
+  0%, 100% { transform: translate(-50%, 0); }
+  50%      { transform: translate(-50%, 6px); }
+}
+
+
+/* ==========================================================================
+   7. TARJETA FLOTANTE DEL EDITOR (opcional)
+   Anclada a la derecha, preview del editor 3D
+   ========================================================================== */
+.editor {
+  position: absolute;
+  top: calc(50% + var(--e5));
+  right: var(--e3);
+  z-index: 1;
+  width: clamp(400px, 36vw, 560px);
+  aspect-ratio: 16 / 10;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--color-superficie);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-tarjeta);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, .55);
+  transform: translateY(-50%);
+  transition: border-color var(--transicion), box-shadow var(--transicion);
+}
+.editor:hover {
+  border-color: var(--color-acento);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, .55), 0 0 0 1px var(--color-acento);
+}
+
+.editor__barra {
+  display: flex;
+  align-items: center;
+  gap: var(--e2);
+  padding: var(--e1) var(--e2);
+  border-bottom: 1px solid var(--color-borde);
+}
+.editor__puntos { display: flex; gap: 6px; }
+.editor__puntos i {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: var(--color-borde);
+}
+.editor__titulo {
+  color: var(--color-texto-sec);
+  font-size: var(--texto-micro);
+  font-weight: var(--peso-medio);
+  line-height: 1.4;
+}
+
+.editor__cuerpo {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 40px 1fr 96px;
+  min-height: 0;
+}
+
+.editor__herramientas {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--e2);
+  padding-top: var(--e2);
+  border-right: 1px solid var(--color-borde);
+  color: var(--color-texto-sec);
+  font-size: .75rem;
+}
+.editor__herramientas i:first-child { color: var(--color-acento); }
+
+/* Vista 3D: recorte ampliado del mismo render */
+.editor__vista {
+  background: var(--hero-imagen) 74% 54% / 230% no-repeat, var(--color-fondo);
+}
+
+.editor__panel {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  align-content: start;
+  gap: var(--e1);
+  padding: var(--e2) var(--e1);
+  border-left: 1px solid var(--color-borde);
+}
+.editor__panel span {
+  aspect-ratio: 1;
+  background: var(--c);
+  border-radius: 50%;
+}
+
+
+/* ==========================================================================
+   8. RESPONSIVE
+   ========================================================================== */
+@media (max-width: 1100px) {
+  .editor { display: none; }   /* la tarjeta flotante solo en escritorio */
+}
+
+@media (max-width: 720px) {
+  .sitio { padding: var(--e1); }
+  .cabecera {
+    top: var(--e3);
+    left: var(--e3);
+    right: var(--e3);
+    grid-template-columns: 1fr auto;
+  }
+  .nav { display: none; }   /* sin JS no hay menú móvil todavía */
+  .hero { padding-top: 112px; }
+  .hero__acciones .btn { flex: 1 1 auto; }
+}
+
+
+/* ==========================================================================
+   9. ACCESIBILIDAD: reducir movimiento
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
