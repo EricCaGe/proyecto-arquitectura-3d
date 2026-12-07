@@ -446,3 +446,57 @@ img, svg { display: block; max-width: 100%; }
     transition: none !important;
   }
 }
+
+/* ==========================================================================
+   10. MODO DÍA / NOCHE
+   Al activar el modo día, JS añade la clase .modo-dia al <body>.
+   Solo se redefinen las variables: el resto del CSS se adapta solo.
+   ========================================================================== */
+body { transition: background-color .6s ease, color .6s ease; }
+
+body.modo-dia {
+  --color-fondo:      #EEF1F5;  /* Fondo claro de la página            */
+  --color-superficie: #FFFFFF;  /* Tarjetas y menús                    */
+  --color-borde:      #D5DBE4;
+  --color-acento:     #0E9F7E;  /* Cyan más oscuro: legible sobre claro */
+  --color-acento-alt: #0B8A8F;
+  --color-texto:      #0E141B;
+  --color-texto-sec:  #4B5563;
+
+  --cristal-fondo:    rgba(255, 255, 255, .62);
+  --cristal-borde:    rgba(14, 20, 27, .12);
+  --fantasma-borde:   rgba(14, 20, 27, .35);
+}
+body.modo-dia .btn--fantasma { background: rgba(255, 255, 255, .5); }
+
+/* ---- Botón flotante ---- */
+.btn-modo {
+  position: fixed;
+  right: var(--e3);
+  bottom: var(--e3);
+  z-index: 20;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--e1);
+  padding: var(--e1) var(--e2);
+  background: var(--cristal-fondo);
+  border: 1px solid var(--cristal-borde);
+  border-radius: var(--radio-tarjeta);
+  -webkit-backdrop-filter: blur(16px) saturate(130%);
+  backdrop-filter: blur(16px) saturate(130%);
+  color: var(--color-texto);
+  font-size: .875rem;
+  font-weight: var(--peso-medio);
+  line-height: 1;
+  cursor: pointer;
+  transition: opacity var(--transicion), transform var(--transicion);
+}
+.btn-modo i { color: var(--color-acento); }
+.btn-modo:hover  { opacity: .8; }
+.btn-modo:active { transform: scale(.98); }
+
+/* En móvil queda solo el icono */
+@media (max-width: 720px) {
+  .btn-modo { padding: var(--e2); }
+  .btn-modo span { display: none; }
+}
