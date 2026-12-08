@@ -1,3 +1,8 @@
+<?php
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
+?>
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -16,6 +21,7 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
 <link rel="stylesheet" href="./styles/index.css">
+<link rel="stylesheet" href="./styles/header.css">
 <script type="importmap">
 {
   "imports": {
@@ -26,53 +32,10 @@
 </script>
 </head>
 
-<!--
-  ESTADO DE SESIÓN (solo diseño, sin lógica todavía):
-  - class="sesion-cerrada"  → muestra "Iniciar sesión" y "Crear cuenta"
-  - class="sesion-iniciada" → muestra avatar + menú desplegable
-  Cuando exista el backend, index.php podrá imprimir la clase según $_SESSION.
--->
-<body class="sesion-cerrada">
+<body class="<?= isset($_SESSION['id_usuario']) ? 'sesion-iniciada' : 'sesion-cerrada' ?>">
+  <?php include __DIR__ . '/vistas/header.php'; ?>
 
   <div class="sitio">
-
-    <!-- ============ HEADER ============ -->
-    <header class="cabecera">
-      <a class="marca" href="index.html" aria-label="Arquitectura, ir al inicio">
-        <!-- Logo: cubo 3D simple (usa currentColor = color de acento) -->
-        <svg class="marca__logo" viewBox="0 0 32 32" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true">
-          <path d="M16 3 28 9.5v13L16 29 4 22.5v-13z"/>
-          <path d="M4 9.5 16 16l12-6.5M16 16v13"/>
-        </svg>
-        <span class="marca__nombre">Arquitectura</span>
-      </a>
-
-      <nav class="nav" aria-label="Principal">
-        <a class="nav__enlace" href="#proyectos">Mis Proyectos</a>
-        <a class="nav__enlace" href="#premium">Premium</a>
-      </nav>
-
-      <!-- Estado SIN sesión -->
-      <div class="acciones acciones--invitado">
-        <a class="nav__enlace nav__enlace--acento" href="#login">Iniciar sesión</a>
-        <a class="btn btn--contorno btn--sm" href="#registro">Crear cuenta</a>
-      </div>
-
-      <!-- Estado CON sesión -->
-      <div class="acciones acciones--usuario">
-        <div class="usuario">
-          <button class="usuario__avatar" type="button" aria-haspopup="true" aria-label="Menú de usuario">
-            <!-- Para foto real: <img src="img/avatar.jpg" alt=""> -->
-            <i class="fa-solid fa-user" aria-hidden="true"></i>
-          </button>
-          <ul class="usuario__menu" role="menu">
-            <li role="none"><a role="menuitem" href="#perfil"><i class="fa-regular fa-user" aria-hidden="true"></i> Perfil</a></li>
-            <li role="none"><a role="menuitem" href="#configuracion"><i class="fa-solid fa-gear" aria-hidden="true"></i> Configuración</a></li>
-            <li role="none" class="usuario__separador"><a role="menuitem" href="#salir"><i class="fa-solid fa-arrow-right-from-bracket" aria-hidden="true"></i> Cerrar sesión</a></li>
-          </ul>
-        </div>
-      </div>
-    </header>
 
     <!-- ============ CONTENIDO ============ -->
     <main>
@@ -82,7 +45,7 @@
           <h1 id="hero-titulo" class="hero__titulo">Diseña arquitectura en 3D, sin fricción.</h1>
           <p class="hero__subtitulo">Herramienta profesional para modelado paramétrico y construcción.</p>
           <div class="hero__acciones">
-            <a class="btn btn--primario" href="#registro">Crear proyecto gratis</a>
+            <a class="btn btn--primario" href="vistas/registro.php">Crear proyecto gratis</a>
             <a class="btn btn--fantasma" href="#demo">Ver demo</a>
           </div>
         </div>

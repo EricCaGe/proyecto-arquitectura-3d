@@ -1,0 +1,418 @@
+/* ==========================================================================
+   ARQUITECTURA · proyectos.css  ("Mis Proyectos")
+   Modo oscuro · Inter · Rejilla de 8px
+   ========================================================================== */
+
+
+/* ==========================================================================
+   1. VARIABLES — AQUÍ ESTÁN LOS COLORES Y LA FUENTE
+   ========================================================================== */
+:root {
+
+  /* ---- COLORES ---- */
+  --color-fondo:      #080C12;  /* Fondo de la página y de los campos */
+  --color-superficie: #161A23;  /* Tarjetas, modal y fondos secundarios */
+  --color-borde:      #2D3748;  /* Bordes y divisores                 */
+  --color-acento:     #4AFDC6;  /* Botones primarios, enlaces y foco  */
+  --color-acento-alt: #5CE1E6;  /* Hover de enlaces                   */
+  --color-texto:      #F4F4F5;  /* Texto principal                    */
+  --color-texto-sec:  #A1A1AA;  /* Texto secundario                   */
+  --color-texto-sobre-acento: #080C12;  /* Texto sobre botón cyan     */
+  --color-error:      #F87171;  /* Errores                            */
+
+  /* ---- TIPOGRAFÍA ---- */
+  --fuente-base: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  /* ---- FORMA ---- */
+  --radio-control: 6px;   /* Botones, campos, etiquetas */
+  --radio-tarjeta: 8px;   /* Tarjetas y modal           */
+
+  /* ---- ESPACIADO (rejilla de 8px) ---- */
+  --e1: 8px;
+  --e2: 16px;
+  --e3: 24px;
+  --e4: 32px;
+  --e5: 40px;
+  --e6: 48px;
+
+  --transicion: .2s ease;
+}
+
+
+/* ==========================================================================
+   2. BASE
+   ========================================================================== */
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--color-fondo);
+  color: var(--color-texto);
+  font-family: var(--fuente-base);
+  font-size: 1rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, p { margin: 0; }
+a { color: inherit; text-decoration: none; }
+button, input { font: inherit; color: inherit; }
+
+/* Foco visible: anillo de 2px en el color de acento */
+:focus-visible {
+  outline: 2px solid var(--color-acento);
+  outline-offset: 2px;
+}
+
+
+/* ==========================================================================
+   3. BOTONES
+   hover: opacity .8 · active: scale .98 · focus: anillo 2px
+   ========================================================================== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--e1);
+  padding: var(--e2) var(--e3);
+  border: 1px solid transparent;
+  border-radius: var(--radio-control);
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: opacity var(--transicion), transform var(--transicion);
+}
+.btn:hover  { opacity: .8; }
+.btn:active { transform: scale(.98); }
+
+.btn--sm { padding: var(--e1) var(--e2); font-size: .875rem; }
+
+.btn--primario {
+  background: var(--color-acento);
+  color: var(--color-texto-sobre-acento);
+}
+.btn--fantasma {
+  background: transparent;
+  border-color: var(--color-borde);
+  color: var(--color-texto);
+}
+.btn--contorno {
+  background: transparent;
+  border-color: var(--color-acento);
+  color: var(--color-acento);
+}
+
+
+/* ==========================================================================
+   4. CONTENEDOR Y AVISOS
+   ========================================================================== */
+.contenedor {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: var(--e5) var(--e3) var(--e6);
+}
+
+.aviso {
+  display: flex;
+  align-items: center;
+  gap: var(--e1);
+  margin-bottom: var(--e3);
+  padding: var(--e2);
+  border: 1px solid;
+  border-radius: var(--radio-control);
+  font-size: .875rem;
+}
+.aviso--ok {
+  background: rgba(74, 253, 198, .08);
+  border-color: rgba(74, 253, 198, .4);
+  color: var(--color-acento);
+}
+.aviso--error {
+  background: rgba(248, 113, 113, .08);
+  border-color: rgba(248, 113, 113, .4);
+  color: var(--color-error);
+}
+
+
+/* ==========================================================================
+   6. BARRA DE HERRAMIENTAS: título, filtros, búsqueda, botón
+   ========================================================================== */
+.herramientas {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--e3);
+  margin-bottom: var(--e4);
+}
+.herramientas__titulo {
+  font-size: 2rem;
+  font-weight: 300;                 /* Light, como el H1 de la landing */
+  line-height: 1.2;
+  letter-spacing: -.02em;
+}
+.herramientas__controles {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--e2);
+}
+
+/* Filtros: grupo de botones */
+.filtros {
+  display: inline-flex;
+  padding: 4px;
+  background: var(--color-superficie);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-control);
+}
+.filtro {
+  padding: var(--e1) var(--e2);
+  background: transparent;
+  border: 0;
+  border-radius: 4px;
+  color: var(--color-texto-sec);
+  font-size: .875rem;
+  font-weight: 500;
+  line-height: 1;
+  cursor: pointer;
+  transition: color var(--transicion), background var(--transicion);
+}
+.filtro:hover { color: var(--color-texto); }
+.filtro[aria-pressed="true"] {
+  background: rgba(74, 253, 198, .12);
+  color: var(--color-acento);
+}
+
+/* Búsqueda */
+.buscador {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+.buscador i {
+  position: absolute;
+  left: var(--e2);
+  color: var(--color-texto-sec);
+  pointer-events: none;
+}
+.buscador input {
+  width: 240px;
+  padding: 12px var(--e2) 12px var(--e5);
+  background: var(--color-superficie);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-control);
+  font-size: .875rem;
+  line-height: 1.2;
+  transition: border-color var(--transicion);
+}
+.buscador input::placeholder { color: var(--color-texto-sec); opacity: .8; }
+.buscador input:hover { border-color: var(--color-texto-sec); }
+.buscador input:focus-visible {
+  border-color: var(--color-acento);
+  outline: 2px solid var(--color-acento);
+  outline-offset: 0;
+}
+
+
+/* ==========================================================================
+   7. GRID DE PROYECTOS
+   ========================================================================== */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: var(--e3);
+}
+
+.proyecto {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--color-superficie);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-tarjeta);
+  transition: border-color var(--transicion);
+}
+.proyecto[hidden] { display: none; }          /* lo usa el JS al filtrar o buscar */
+.proyecto:hover,
+.proyecto:focus-within { border-color: var(--color-acento); }
+
+/* Miniatura (o marcador con cubo si no hay imagen) */
+.proyecto__miniatura {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 16 / 10;
+  background:
+    linear-gradient(135deg, rgba(74, 253, 198, .08), rgba(92, 225, 230, 0) 60%),
+    var(--color-fondo);
+  border-bottom: 1px solid var(--color-borde);
+  color: var(--color-borde);
+  font-size: 3rem;
+}
+.proyecto__miniatura img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.proyecto__cuerpo {
+  display: grid;
+  gap: var(--e1);
+  padding: var(--e2) var(--e2) var(--e1);
+}
+.proyecto__nombre {
+  font-size: 1.125rem;
+  font-weight: 400;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+.proyecto__nombre a { transition: color var(--transicion); }
+.proyecto__nombre a:hover { color: var(--color-acento); }
+
+.proyecto__meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--e1);
+  color: var(--color-texto-sec);
+  font-size: .75rem;
+  font-weight: 500;
+  line-height: 1.4;
+}
+.proyecto__meta i { margin-right: 4px; }
+
+/* Etiqueta "Privado" */
+.etiqueta {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px var(--e1);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-control);
+}
+
+/* Iconos de acción: engrane, corazón, compartir */
+.proyecto__acciones {
+  display: flex;
+  gap: 4px;
+  padding: var(--e1) var(--e2) var(--e2);
+}
+.icono {
+  display: grid;
+  place-items: center;
+  width: var(--e5);
+  height: var(--e5);
+  padding: 0;
+  background: transparent;
+  border: 0;
+  border-radius: var(--radio-control);
+  color: var(--color-texto-sec);
+  cursor: pointer;
+  transition: color var(--transicion), background var(--transicion);
+}
+.icono:hover {
+  background: rgba(74, 253, 198, .08);
+  color: var(--color-acento);
+}
+
+
+/* ==========================================================================
+   8. ESTADO VACÍO Y SIN RESULTADOS
+   ========================================================================== */
+.vacio {
+  display: grid;
+  justify-items: center;
+  gap: var(--e2);
+  padding: 96px var(--e3);
+  background: var(--color-superficie);
+  border: 1px dashed var(--color-borde);
+  border-radius: var(--radio-tarjeta);
+  text-align: center;
+}
+.vacio__icono { color: var(--color-acento); font-size: 3rem; }
+.vacio__titulo { font-size: 1.5rem; font-weight: 300; line-height: 1.3; }
+.vacio__texto { margin-bottom: var(--e1); color: var(--color-texto-sec); }
+
+.sin-resultados {
+  padding: var(--e6) 0;
+  color: var(--color-texto-sec);
+  text-align: center;
+}
+
+
+/* ==========================================================================
+   9. MODAL (<dialog> nativo)
+   ========================================================================== */
+.modal {
+  width: min(480px, calc(100% - 32px));
+  padding: 0;                       /* el padding va en .modal__contenido */
+  background: var(--color-superficie);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-tarjeta);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, .6);
+  color: var(--color-texto);
+}
+.modal::backdrop {
+  background: rgba(8, 12, 18, .75);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+}
+.modal__contenido { padding: var(--e4); }
+.modal__titulo {
+  font-size: 1.5rem;
+  font-weight: 300;
+  line-height: 1.2;
+  letter-spacing: -.01em;
+}
+.modal__texto {
+  margin: var(--e1) 0 var(--e3);
+  color: var(--color-texto-sec);
+}
+.modal__contenido .aviso { margin-bottom: var(--e3); }
+.modal__botones {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--e2);
+}
+
+/* Campos del formulario (mismo estilo que registro/login) */
+.formulario { display: grid; gap: var(--e3); }
+.campo { display: grid; gap: var(--e1); }
+.campo label { font-size: .875rem; font-weight: 500; }
+.campo input {
+  width: 100%;
+  padding: var(--e2);
+  background: var(--color-fondo);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-control);
+  line-height: 1.2;
+  transition: border-color var(--transicion);
+}
+.campo input:hover { border-color: var(--color-texto-sec); }
+.campo input:focus-visible {
+  border-color: var(--color-acento);
+  outline: 2px solid var(--color-acento);
+  outline-offset: 0;
+}
+
+
+/* ==========================================================================
+   10. RESPONSIVE Y ACCESIBILIDAD
+   ========================================================================== */
+@media (max-width: 720px) {
+  .contenedor { padding-left: var(--e2); padding-right: var(--e2); }
+  .herramientas__titulo { font-size: 1.75rem; }
+  .herramientas__controles { width: 100%; }
+  .buscador { flex: 1 1 100%; }
+  .buscador input { width: 100%; }
+  .herramientas__controles .btn--primario { flex: 1 1 100%; }
+  .modal__contenido { padding: var(--e3); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; }
+}

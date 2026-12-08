@@ -146,130 +146,7 @@ img, svg { display: block; max-width: 100%; }
 
 
 /* ==========================================================================
-   5. HEADER (cristal sutil sobre el hero)
-   ========================================================================== */
-.cabecera {
-  position: absolute;
-  top: var(--e4);
-  left: var(--e4);
-  right: var(--e4);
-  z-index: 10;
-  display: grid;
-  grid-template-columns: 1fr auto 1fr;   /* marca · nav centrada · acciones */
-  align-items: center;
-  gap: var(--e3);
-  padding: var(--e1) var(--e2);
-  background: var(--cristal-fondo);
-  border: 1px solid var(--cristal-borde);
-  border-radius: var(--radio-tarjeta);
-  -webkit-backdrop-filter: blur(16px) saturate(130%);
-  backdrop-filter: blur(16px) saturate(130%);
-}
-
-.marca {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--e1);
-  justify-self: start;
-  color: var(--color-acento);   /* el cubo hereda el acento */
-}
-.marca__nombre {
-  color: var(--color-texto);
-  font-size: var(--texto-lg);
-  font-weight: var(--peso-normal);
-  letter-spacing: -.01em;
-}
-
-.nav {
-  display: flex;
-  gap: var(--e4);
-}
-.nav__enlace {
-  color: var(--color-texto-sec);
-  font-size: .875rem;
-  font-weight: var(--peso-medio);
-  transition: color var(--transicion);
-}
-.nav__enlace:hover { color: var(--color-acento); }
-.nav__enlace--acento { color: var(--color-acento); }
-.nav__enlace--acento:hover { color: var(--color-acento-alt); }
-
-.acciones {
-  display: flex;
-  align-items: center;
-  justify-self: end;
-  gap: var(--e3);
-}
-
-/* Alternar estados de sesión (cambia la clase del <body>) */
-.sesion-cerrada  .acciones--usuario   { display: none; }
-.sesion-iniciada .acciones--invitado  { display: none; }
-
-
-/* ---- Usuario con sesión: avatar + menú desplegable ---- */
-.usuario { position: relative; }
-
-.usuario__avatar {
-  display: grid;
-  place-items: center;
-  width: var(--e5);
-  height: var(--e5);
-  padding: 0;
-  overflow: hidden;
-  background: var(--color-superficie);
-  border: 1px solid var(--color-acento);
-  border-radius: 50%;
-  color: var(--color-acento);
-  cursor: pointer;
-  transition: opacity var(--transicion);
-}
-.usuario__avatar:hover { opacity: .8; }
-.usuario__avatar img   { width: 100%; height: 100%; object-fit: cover; }
-
-.usuario__menu {
-  position: absolute;
-  top: calc(100% + var(--e1));
-  right: 0;
-  min-width: 208px;
-  padding: var(--e1);
-  background: var(--color-superficie);
-  border: 1px solid var(--color-borde);
-  border-radius: var(--radio-tarjeta);
-  box-shadow: 0 16px 40px rgba(0, 0, 0, .45);
-  opacity: 0;
-  visibility: hidden;
-  transform: translateY(-4px);
-  transition: opacity var(--transicion), transform var(--transicion), visibility var(--transicion);
-}
-/* Abre con hover y con foco de teclado, sin JavaScript */
-.usuario:hover .usuario__menu,
-.usuario:focus-within .usuario__menu {
-  opacity: 1;
-  visibility: visible;
-  transform: translateY(0);
-}
-.usuario__menu a {
-  display: flex;
-  align-items: center;
-  gap: var(--e2);
-  padding: var(--e1) var(--e2);
-  border-radius: var(--radio-control);
-  color: var(--color-texto);
-  font-size: .875rem;
-  transition: background var(--transicion), color var(--transicion);
-}
-.usuario__menu a i { width: 16px; color: var(--color-texto-sec); text-align: center; }
-.usuario__menu a:hover { background: rgba(74, 253, 198, .08); color: var(--color-acento); }
-.usuario__menu a:hover i { color: var(--color-acento); }
-.usuario__separador {
-  margin-top: var(--e1);
-  padding-top: var(--e1);
-  border-top: 1px solid var(--color-borde);
-}
-
-
-/* ==========================================================================
-   6. HERO
+   5. HERO
    Imagen de fondo + velo oscuro a la izquierda para legibilidad del texto
    ========================================================================== */
 .hero {
@@ -425,13 +302,6 @@ img, svg { display: block; max-width: 100%; }
 
 @media (max-width: 720px) {
   .sitio { padding: var(--e1); }
-  .cabecera {
-    top: var(--e3);
-    left: var(--e3);
-    right: var(--e3);
-    grid-template-columns: 1fr auto;
-  }
-  .nav { display: none; }   /* sin JS no hay menú móvil todavía */
   .hero { padding-top: 112px; }
   .hero__acciones .btn { flex: 1 1 auto; }
 }

@@ -1,0 +1,292 @@
+/* ==========================================================
+   EDITOR 3D - Arquitectura
+   Fondo:   #080C12   Tarjetas/paneles: #161A23
+   Acento:  #4AFDC6   Texto: #F4F4F5 / #A1A1AA
+   Bordes:  #2D3748   Tipografía: Inter   Radios: 6px - 8px
+   ========================================================== */
+
+:root {
+    --fondo: #080C12;
+    --panel: #161A23;
+    --acento: #4AFDC6;
+    --texto: #F4F4F5;
+    --texto-sec: #A1A1AA;
+    --borde: #2D3748;
+    --radio: 8px;
+    --ancho-herramientas: 84px;
+    --ancho-propiedades: 280px;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+/* Pantalla completa, sin scroll.
+   El header.php queda arriba con su altura natural y el editor ocupa el resto. */
+html,
+body.pagina-editor {
+    height: 100vh;
+    margin: 0;
+    overflow: hidden;
+}
+
+body.pagina-editor {
+    display: flex;
+    flex-direction: column;
+    background: var(--fondo);
+    color: var(--texto);
+    font-family: 'Inter', sans-serif;
+}
+
+/* Contenedor principal de tres columnas */
+.editor-app {
+    flex: 1;
+    min-height: 0;
+    position: relative;
+    display: flex;
+    overflow: hidden;
+}
+
+/* ---------- Panel izquierdo: herramientas ---------- */
+.panel-herramientas {
+    width: var(--ancho-herramientas);
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 12px 8px;
+    background: var(--panel);
+    border-right: 1px solid var(--borde);
+    overflow-y: auto;
+}
+
+.btn-herramienta {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    padding: 12px 4px;
+    background: transparent;
+    color: var(--texto-sec);
+    border: 1px solid transparent;
+    border-radius: var(--radio);
+    font-family: inherit;
+    font-size: 11px;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+
+.btn-herramienta i {
+    font-size: 20px;
+}
+
+.btn-herramienta:hover {
+    background: rgba(74, 253, 198, 0.08);
+    color: var(--texto);
+}
+
+.btn-herramienta.activa {
+    background: rgba(74, 253, 198, 0.12);
+    color: var(--acento);
+    border-color: var(--acento);
+}
+
+/* ---------- Gestor de capas ---------- */
+.panel-capas {
+    position: absolute;
+    top: 16px;
+    left: calc(var(--ancho-herramientas) + 16px);
+    z-index: 5;
+    display: none;
+    flex-direction: column;
+    gap: 14px;
+    width: min(300px, calc(100% - var(--ancho-herramientas) - 32px));
+    max-height: calc(100% - 32px);
+    padding: 16px;
+    overflow: auto;
+    background: var(--panel);
+    border: 1px solid var(--borde);
+    border-radius: var(--radio);
+    box-shadow: 0 16px 40px rgba(0, 0, 0, .45);
+}
+
+.panel-capas.visible {
+    display: flex;
+}
+
+.panel-capas__cabecera {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--borde);
+}
+
+.panel-capas__titulo {
+    margin: 0;
+    color: var(--texto);
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.panel-capas__cerrar {
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    padding: 0;
+    background: transparent;
+    border: 0;
+    border-radius: 6px;
+    color: var(--texto-sec);
+    cursor: pointer;
+}
+
+.panel-capas__cerrar:hover {
+    background: rgba(74, 253, 198, .08);
+    color: var(--acento);
+}
+
+.panel-capas__nueva {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 12px;
+    background: rgba(74, 253, 198, .1);
+    border: 1px solid rgba(74, 253, 198, .35);
+    border-radius: 6px;
+    color: var(--acento);
+    font: inherit;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.panel-capas__nueva:hover {
+    background: rgba(74, 253, 198, .16);
+}
+
+.lista-capas {
+    display: grid;
+    gap: 8px;
+    min-height: 72px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.lista-capas__vacia {
+    align-self: center;
+    color: var(--texto-sec);
+    font-size: 13px;
+    text-align: center;
+}
+
+/* ---------- Área central: lienzo 3D ---------- */
+.area-central {
+    flex: 1;
+    min-width: 0;
+    position: relative;
+}
+
+#lienzo-editor {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    background: var(--fondo);
+    overflow: hidden;
+}
+
+/* El canvas de Three.js debe llenar el contenedor */
+#lienzo-editor canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+/* ---------- Panel derecho: propiedades ---------- */
+.panel-propiedades {
+    width: var(--ancho-propiedades);
+    flex-shrink: 0;
+    padding: 20px;
+    background: var(--panel);
+    border-left: 1px solid var(--borde);
+    overflow-y: auto;
+}
+
+.panel-titulo {
+    margin: 0 0 12px;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--texto);
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--borde);
+}
+
+.formulario-propiedades {
+    display: grid;
+    gap: 16px;
+}
+
+.campo-propiedad {
+    display: grid;
+    gap: 6px;
+}
+
+.campo-propiedad label {
+    color: var(--texto-sec);
+    font-size: 13px;
+}
+
+.campo-propiedad input,
+.campo-propiedad select {
+    width: 100%;
+    min-width: 0;
+    padding: 9px 10px;
+    background: var(--fondo);
+    border: 1px solid var(--borde);
+    border-radius: 6px;
+    color: var(--texto);
+    font: inherit;
+    font-size: 13px;
+}
+
+.campo-propiedad input:focus-visible,
+.campo-propiedad select:focus-visible {
+    border-color: var(--acento);
+    outline: 2px solid rgba(74, 253, 198, .35);
+    outline-offset: 1px;
+}
+
+.btn-calcular {
+    width: 100%;
+    padding: 10px 12px;
+    background: var(--acento);
+    border: 0;
+    border-radius: 6px;
+    color: var(--fondo);
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.btn-calcular:hover {
+    filter: brightness(1.08);
+}
+
+/* ---------- Pantallas pequeñas ---------- */
+@media (max-width: 768px) {
+    :root {
+        --ancho-herramientas: 64px;
+        --ancho-propiedades: 200px;
+    }
+
+    .btn-herramienta span {
+        display: none;
+    }
+}
